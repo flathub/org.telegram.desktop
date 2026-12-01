@@ -31,6 +31,7 @@ build-options:
     CMAKE_BUILD_TYPE: None
     CMAKE_PREFIX_PATH: /app
     CARGO_NET_OFFLINE: 'true'
+    CARGO_PROFILE_RELEASE_DEBUG: limited
     CARGO_PROFILE_RELEASE_OPT_LEVEL: '3'
     CARGO_PROFILE_RELEASE_LTO: off
     CARGO_PROFILE_RELEASE_PANIC: unwind
@@ -359,7 +360,7 @@ modules:
           --crate-type staticlib --crate-type cdylib \
           -- --print native-static-libs
         mkdir -p $FLATPAK_DEST/lib $FLATPAK_DEST/include/tlottie $FLATPAK_DEST/include/wallet_engine
-        objcopy --strip-debug target/release/libtdesktop_rust.a $FLATPAK_DEST/lib/libtdesktop_rust.a
+        cp target/release/libtdesktop_rust.a $FLATPAK_DEST/lib/libtdesktop_rust.a
         cp ../tlottie/include/tlottie.h $FLATPAK_DEST/include/tlottie/tlottie.h
         cargo run --locked --manifest-path ../wallet-engine/bindgen/cpp/bindgen/Cargo.toml -- \
           --library --out-dir $FLATPAK_DEST/include/wallet_engine \
