@@ -264,7 +264,7 @@ modules:
             "https://download.qt.io/archive/qt/\($v[0]).\($v[1])/\($version)/single/qt-everywhere-src-\($version).tar.xz"
       - type: git
         url: https://github.com/desktop-app/patches.git
-        commit: 69f23a834024d6064da209076151393582b3c966
+        commit: cb0462cbe5e54f7db94d91a5986ecd32ce65943b
         dest: patches
         x-checker-data:
           type: json
@@ -297,7 +297,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/desktop-app/tg_owt.git
-        commit: 642ddb107b42da7c8d152401b71cd429475e5266
+        commit: a9aea5d1b0bb02a9646941906d671186e9b8bace
         x-checker-data:
           type: json
           parent-id: tdesktop-git-0
@@ -411,7 +411,7 @@ modules:
             .commit.committer.date
       - type: git
         url: https://github.com/desktop-app/patches.git
-        commit: 69f23a834024d6064da209076151393582b3c966
+        commit: cb0462cbe5e54f7db94d91a5986ecd32ce65943b
         dest: patches
         x-checker-data:
           type: json
@@ -451,8 +451,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/telegramdesktop/tdesktop.git
-        commit: 9aec590520da6bb6d728229c9652b9c51aac8da7
-        tag: v7.4.5
+        commit: d9e3a015e30b62e3af643e71d5198bc1c883a09a
+        tag: v7.5.0
         x-checker-data:
           type: json
           url: https://api.github.com/repos/telegramdesktop/tdesktop/releases
