@@ -353,15 +353,19 @@ modules:
         set -euo pipefail
         cargo new --lib --vcs none tdesktop_rust
         cd tdesktop_rust
-        printf 'pub use ::tlottie;\npub use ::wallet_engine;\n' > src/lib.rs
+        printf 'pub use ::tlottie;\npub use ::wallet_engine;\npub use ::tinyasr;\npub use ::tinylid;\n' > src/lib.rs
         cargo add --path ../tlottie --features c-api
         cargo add --path ../wallet-engine
+        cargo add --path ../tinyasr --features c-api
+        cargo add --path ../tinylid --features c-api
         cargo rustc --lib --release \
           --crate-type staticlib --crate-type cdylib \
           -- --print native-static-libs
-        mkdir -p $FLATPAK_DEST/lib $FLATPAK_DEST/include/tlottie $FLATPAK_DEST/include/wallet_engine
+        mkdir -p $FLATPAK_DEST/lib $FLATPAK_DEST/include/tlottie $FLATPAK_DEST/include/wallet_engine $FLATPAK_DEST/include/tinyasr $FLATPAK_DEST/include/tinylid
         cp target/release/libtdesktop_rust.a $FLATPAK_DEST/lib/libtdesktop_rust.a
         cp ../tlottie/include/tlottie.h $FLATPAK_DEST/include/tlottie/tlottie.h
+        cp ../tinyasr/include/tinyasr.h $FLATPAK_DEST/include/tinyasr/tinyasr.h
+        cp ../tinylid/include/tinylid.h $FLATPAK_DEST/include/tinylid/tinylid.h
         cargo run --locked --manifest-path ../wallet-engine/bindgen/cpp/bindgen/Cargo.toml -- \
           --library --out-dir $FLATPAK_DEST/include/wallet_engine \
           target/release/libtdesktop_rust.so
@@ -407,6 +411,46 @@ modules:
             "i582/wallet-engine@\(.sha[0:7])"
           timestamp-data-url: >-
             "https://api.github.com/repos/i582/wallet-engine/commits/\($commit)"
+          timestamp-query: >-
+            .commit.committer.date
+      - type: git
+        dest: tinyasr
+        url: https://github.com/dkaraush/tinyasr.git
+        commit: e034289132667fa8e87dd8d474a4dc59d447b2dc
+        x-checker-data:
+          type: json
+          parent-id: tdesktop-git-0
+          commit-data-url: >-
+            "https://github.com/telegramdesktop/tdesktop/raw/\($parent.new.tag//$parent.current.tag)/snap/snapcraft.yaml"
+          commit-query: >-
+            .parts.tinyasr."override-pull" | capture("origin (?<commit>[0-9a-f]{40})").commit
+          version-data-url: >-
+            "https://api.github.com/repos/dkaraush/tinyasr/commits/\($commit)"
+          version-query: >-
+            "dkaraush/tinyasr@\(.sha[0:7])"
+          timestamp-data-url: >-
+            "https://api.github.com/repos/dkaraush/tinyasr/commits/\($commit)"
+          timestamp-query: >-
+            .commit.committer.date
+      - type: git
+        dest: tinylid
+        url: https://github.com/dkaraush/tinylid.git
+        commit: dc720ee2289ff0cbf5959a888294be1b928ac072
+        x-cargo-lock:
+          - Cargo.lock
+        x-checker-data:
+          type: json
+          parent-id: tdesktop-git-0
+          commit-data-url: >-
+            "https://github.com/telegramdesktop/tdesktop/raw/\($parent.new.tag//$parent.current.tag)/snap/snapcraft.yaml"
+          commit-query: >-
+            .parts.tinylid."source-commit"
+          version-data-url: >-
+            "https://api.github.com/repos/dkaraush/tinylid/commits/\($commit)"
+          version-query: >-
+            "dkaraush/tinylid@\(.sha[0:7])"
+          timestamp-data-url: >-
+            "https://api.github.com/repos/dkaraush/tinylid/commits/\($commit)"
           timestamp-query: >-
             .commit.committer.date
       - type: git
