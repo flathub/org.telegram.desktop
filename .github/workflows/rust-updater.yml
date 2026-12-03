@@ -9,27 +9,53 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.ref }}
       - name: Update Rust sources
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           pip install aiohttp tomlkit PyYAML
-          work="$RUNNER_TEMP/tdesktop_rust"
+          work="$RUNNER_TEMP/rust-sources"
           mkdir -p "$work"
           curl -fsSLo "$work/flatpak-cargo-generator.py" https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/master/cargo/flatpak-cargo-generator.py
+          github_repo() {
+            echo "$1" | sed -r 's@^https://github.com/@@; s@\.git$@@'
+          }
+          # Prints the raw URL of a file, following the submodules on its path, which raw.githubusercontent.com doesn't.
+          raw_url() {
+            local repo=$1 commit=$2 head= rest=$3 info url
+            while [[ $rest == */* ]]; do
+              head+=${head:+/}${rest%%/*}
+              rest=${rest#*/}
+              info=$(gh api "repos/$repo/contents/$head?ref=$commit" \
+                --jq 'select(type == "object" and .type == "submodule") | .submodule_git_url + " " + .sha')
+              if [ -n "$info" ]; then
+                read -r url commit <<< "$info"
+                repo=$(github_repo "$url")
+                head=
+              fi
+            done
+            echo "https://raw.githubusercontent.com/$repo/$commit/${head:+$head/}$rest"
+          }
           # shellcheck disable=SC2016
-          query='.modules[] | select(.name == "tdesktop_rust").sources[] | select(tag == "!!map" and has("x-cargo-lock"))
+          modules='.. | select(tag == "!!map" and has("name") and has("sources"))
+            | select(.sources | any_c(tag == "!!map" and has("x-cargo-lock"))) | .name'
+          # shellcheck disable=SC2016
+          locks='.. | select(tag == "!!map" and has("sources") and .name == env(module)) | .sources[]
+            | select(tag == "!!map" and has("x-cargo-lock"))
             | .url as $url | .commit as $commit
             | .["x-cargo-lock"][] | $url + " " + $commit + " " + .'
-          yq "$query" org.telegram.desktop.yml > "$work/locks"
-          n=0
-          while read -r url commit lock; do
-            n=$((n + 1))
-            repo=$(echo "$url" | sed -r 's@^https://github.com/(.*)\.git$@\1@')
-            curl -fsSLo "$work/$n.lock" "https://raw.githubusercontent.com/$repo/$commit/$lock"
-            python3 "$work/flatpak-cargo-generator.py" --yaml "$work/$n.lock" -o "$work/$n.yml"
-          done < "$work/locks"
-          # shellcheck disable=SC2016
-          yq ea '. as $i ireduce ([]; . + $i) | unique_by(.dest + "/" + (.["dest-filename"] // ""))' \
-            "$work"/*.yml > tdesktop_rust.yml
+          for module in $(yq "$modules" org.telegram.desktop.yml); do
+            mkdir "$work/$module"
+            n=0
+            while read -r url commit lock; do
+              n=$((n + 1))
+              curl -fsSLo "$work/$module/$n.lock" "$(raw_url "$(github_repo "$url")" "$commit" "$lock")"
+              python3 "$work/flatpak-cargo-generator.py" --yaml "$work/$module/$n.lock" -o "$work/$module/$n.yml"
+            done < <(module=$module yq "$locks" org.telegram.desktop.yml)
+            # shellcheck disable=SC2016
+            yq ea '. as $i ireduce ([]; . + $i) | unique_by(.dest + "/" + (.["dest-filename"] // ""))' \
+              "$work/$module"/*.yml > "$module.yml"
+          done
           git config --global user.name 'GitHub Action'
           git config --global user.email 'action@github.com'
           git add .
