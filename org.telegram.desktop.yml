@@ -353,19 +353,24 @@ modules:
         set -euo pipefail
         cargo new --lib --vcs none tdesktop_rust
         cd tdesktop_rust
-        printf 'pub use ::tlottie;\npub use ::wallet_engine;\npub use ::tinyasr;\npub use ::tinylid;\n' > src/lib.rs
+        printf 'pub use ::tlottie;\npub use ::wallet_engine;\npub use ::tinyasr;\npub use ::tinylid;\npub use ::tmath_c;\npub use ::tmarkdown_c;\n' > src/lib.rs
         cargo add --path ../tlottie --features c-api
         cargo add --path ../wallet-engine
         cargo add --path ../tinyasr --features c-api
         cargo add --path ../tinylid --features c-api
+        cargo add --path ../tmath/ffi
+        cargo add --path ../tmarkdown/ffi
         cargo rustc --lib --release \
           --crate-type staticlib --crate-type cdylib \
           -- --print native-static-libs
-        mkdir -p $FLATPAK_DEST/lib $FLATPAK_DEST/include/tlottie $FLATPAK_DEST/include/wallet_engine $FLATPAK_DEST/include/tinyasr $FLATPAK_DEST/include/tinylid
+        mkdir -p $FLATPAK_DEST/lib $FLATPAK_DEST/include/tlottie $FLATPAK_DEST/include/wallet_engine $FLATPAK_DEST/include/tinyasr $FLATPAK_DEST/include/tinylid $FLATPAK_DEST/include/tmath $FLATPAK_DEST/include/tmarkdown
         cp target/release/libtdesktop_rust.a $FLATPAK_DEST/lib/libtdesktop_rust.a
         cp ../tlottie/include/tlottie.h $FLATPAK_DEST/include/tlottie/tlottie.h
         cp ../tinyasr/include/tinyasr.h $FLATPAK_DEST/include/tinyasr/tinyasr.h
         cp ../tinylid/include/tinylid.h $FLATPAK_DEST/include/tinylid/tinylid.h
+        cp ../tmath/include/tmath.h $FLATPAK_DEST/include/tmath/
+        cp -R ../tmath/replay/. $FLATPAK_DEST/include/tmath/
+        cp ../tmarkdown/include/tmarkdown.h $FLATPAK_DEST/include/tmarkdown/
         cargo run --locked --manifest-path ../wallet-engine/bindgen/cpp/bindgen/Cargo.toml -- \
           --library --out-dir $FLATPAK_DEST/include/wallet_engine \
           target/release/libtdesktop_rust.so
@@ -451,6 +456,50 @@ modules:
             "dkaraush/tinylid@\(.sha[0:7])"
           timestamp-data-url: >-
             "https://api.github.com/repos/dkaraush/tinylid/commits/\($commit)"
+          timestamp-query: >-
+            .commit.committer.date
+      - type: git
+        dest: tmath
+        url: https://github.com/desktop-app/tmath.git
+        commit: 07d318749f99f6fb876d94191fb816595eb32eb3
+        disable-submodules: true
+        x-cargo-lock:
+          - Cargo.lock
+        x-checker-data:
+          type: json
+          parent-id: tdesktop-git-0
+          commit-data-url: >-
+            "https://github.com/telegramdesktop/tdesktop/raw/\($parent.new.tag//$parent.current.tag)/snap/snapcraft.yaml"
+          commit-query: >-
+            .parts.tmath."source-commit"
+          version-data-url: >-
+            "https://api.github.com/repos/desktop-app/tmath/commits/\($commit)"
+          version-query: >-
+            "desktop-app/tmath@\(.sha[0:7])"
+          timestamp-data-url: >-
+            "https://api.github.com/repos/desktop-app/tmath/commits/\($commit)"
+          timestamp-query: >-
+            .commit.committer.date
+      - type: git
+        dest: tmarkdown
+        url: https://github.com/desktop-app/tmarkdown.git
+        commit: dd7cf4866be733acc1e22becc257143f4720c198
+        disable-submodules: true
+        x-cargo-lock:
+          - Cargo.lock
+        x-checker-data:
+          type: json
+          parent-id: tdesktop-git-0
+          commit-data-url: >-
+            "https://github.com/telegramdesktop/tdesktop/raw/\($parent.new.tag//$parent.current.tag)/snap/snapcraft.yaml"
+          commit-query: >-
+            .parts.tmarkdown."source-commit"
+          version-data-url: >-
+            "https://api.github.com/repos/desktop-app/tmarkdown/commits/\($commit)"
+          version-query: >-
+            "desktop-app/tmarkdown@\(.sha[0:7])"
+          timestamp-data-url: >-
+            "https://api.github.com/repos/desktop-app/tmarkdown/commits/\($commit)"
           timestamp-query: >-
             .commit.committer.date
       - type: git
