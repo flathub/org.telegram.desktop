@@ -244,8 +244,8 @@ modules:
       - -DINPUT_openssl=linked
     sources:
       - type: archive
-        url: https://download.qt.io/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-        sha256: 98ff4f44bac6ec3e1e62ee2a4316ae0e3d15badb015d753cc0268a20db52f165
+        url: https://download.qt.io/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+        sha256: cedb7a6dd4aec5d1c9d03df46028a523c9a274869528a6f3041667f47d14966f
         x-checker-data:
           type: json
           parent-id: tdesktop-git-0
@@ -264,7 +264,7 @@ modules:
             "https://download.qt.io/archive/qt/\($v[0]).\($v[1])/\($version)/single/qt-everywhere-src-\($version).tar.xz"
       - type: git
         url: https://github.com/desktop-app/patches.git
-        commit: cb0462cbe5e54f7db94d91a5986ecd32ce65943b
+        commit: 4f7bfe7f831859ab0d7e5955fda39acece29d783
         dest: patches
         x-checker-data:
           type: json
@@ -297,7 +297,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/desktop-app/tg_owt.git
-        commit: a9aea5d1b0bb02a9646941906d671186e9b8bace
+        commit: 3c0cd50d09e268004a9b83702692760da415e3e4
         x-checker-data:
           type: json
           parent-id: tdesktop-git-0
@@ -504,7 +504,7 @@ modules:
             .commit.committer.date
       - type: git
         url: https://github.com/desktop-app/patches.git
-        commit: cb0462cbe5e54f7db94d91a5986ecd32ce65943b
+        commit: 4f7bfe7f831859ab0d7e5955fda39acece29d783
         dest: patches
         x-checker-data:
           type: json
@@ -545,8 +545,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/telegramdesktop/tdesktop.git
-        commit: ba156448df18114601c1ede75cfc7a654a553ed1
-        tag: v7.5.1
+        commit: 1044202c31df95c49a2773fddca6ddb8797b0048
+        tag: v7.5.2
         x-cargo-lock:
           - Telegram/ThirdParty/twidget/rust/Cargo.lock
         x-checker-data:
