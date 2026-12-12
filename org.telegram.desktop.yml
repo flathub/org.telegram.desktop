@@ -138,8 +138,8 @@ modules:
         -j$FLATPAK_BUILDER_N_JOBS install
     sources:
       - type: archive
-        url: https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.bz2
-        sha256: 5c1d40cb8e19adbf740a4ec2da35b3e58f3f5804b1dce44deb53df72193cbc6c
+        url: https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.bz2
+        sha256: f398a9271c363c7a6bb51f57734db9226dd8a89be2bad6792ba906c9e5b0febb
         x-checker-data:
           type: anitya
           project-id: 6845
@@ -264,7 +264,7 @@ modules:
             "https://download.qt.io/archive/qt/\($v[0]).\($v[1])/\($version)/single/qt-everywhere-src-\($version).tar.xz"
       - type: git
         url: https://github.com/desktop-app/patches.git
-        commit: 4f7bfe7f831859ab0d7e5955fda39acece29d783
+        commit: 9fe617ab53d7699e9f7d39c6f6f4104b1b48e50b
         dest: patches
         x-checker-data:
           type: json
@@ -297,7 +297,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/desktop-app/tg_owt.git
-        commit: 3c0cd50d09e268004a9b83702692760da415e3e4
+        commit: b0f60203a4348eb4062346a18276170a499f9234
         x-checker-data:
           type: json
           parent-id: tdesktop-git-0
@@ -490,7 +490,7 @@ modules:
             .commit.committer.date
       - type: git
         url: https://github.com/desktop-app/patches.git
-        commit: 4f7bfe7f831859ab0d7e5955fda39acece29d783
+        commit: 9fe617ab53d7699e9f7d39c6f6f4104b1b48e50b
         dest: patches
         x-cargo-lock:
           - tdesktop_rust/Cargo.lock
@@ -533,8 +533,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/telegramdesktop/tdesktop.git
-        commit: 1044202c31df95c49a2773fddca6ddb8797b0048
-        tag: v7.5.2
+        commit: 2ace1e894515be4cf8c9e9c69347346404effe42
+        tag: v7.5.3
         x-cargo-lock:
           - Telegram/ThirdParty/twidget/rust/Cargo.lock
         x-checker-data:
