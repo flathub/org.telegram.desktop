@@ -264,7 +264,7 @@ modules:
             "https://download.qt.io/archive/qt/\($v[0]).\($v[1])/\($version)/single/qt-everywhere-src-\($version).tar.xz"
       - type: git
         url: https://github.com/desktop-app/patches.git
-        commit: cd9c2782daac50d674a02c696dae4d257a1ea4b2
+        commit: 0d3c64f3fc7703e7f54379b178bf8568ba6dda77
         dest: patches
         x-checker-data:
           type: json
@@ -297,7 +297,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/desktop-app/tg_owt.git
-        commit: b0f60203a4348eb4062346a18276170a499f9234
+        commit: 6ead2b16525ec47a88c5fabce5169c5267577df7
         x-checker-data:
           type: json
           parent-id: tdesktop-git-0
@@ -490,7 +490,7 @@ modules:
             .commit.committer.date
       - type: git
         url: https://github.com/desktop-app/patches.git
-        commit: cd9c2782daac50d674a02c696dae4d257a1ea4b2
+        commit: 0d3c64f3fc7703e7f54379b178bf8568ba6dda77
         dest: patches
         x-cargo-lock:
           - tdesktop_rust/Cargo.lock
@@ -533,8 +533,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/telegramdesktop/tdesktop.git
-        commit: be80088b699f1e9e3f1a1c1f9cc7302d97978441
-        tag: v7.5.4
+        commit: 9c7a5c6e2981217889822d18931b10a25316fadd
+        tag: v7.6.0
         x-cargo-lock:
           - Telegram/ThirdParty/twidget/rust/Cargo.lock
         x-checker-data:
