@@ -533,8 +533,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/telegramdesktop/tdesktop.git
-        commit: 9c7a5c6e2981217889822d18931b10a25316fadd
-        tag: v7.6.0
+        commit: 14326b8001b151a25c039e74d2c7459047642f12
+        tag: v7.6.1
         x-cargo-lock:
           - Telegram/ThirdParty/twidget/rust/Cargo.lock
         x-checker-data:
